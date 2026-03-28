@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinIt - Sticky Notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📌 PinIt</h1>
+        <p class="subtitle">Pin your reminders to the dashboard</p>
+
+        <!-- Form to add new note -->
+        <div class="note-form">
+            <input type="text" id="noteTitle" placeholder="Title" maxlength="50">
+            <textarea id="noteDesc" placeholder="Write your reminder here..." rows="3"></textarea>
+            <button id="addBtn">📌 Pin It</button>
+        </div>
+
+        <!-- Dashboard where notes appear -->
+        <div class="dashboard">
+            <h2>My Notes</h2>
+            <div id="notesContainer" class="notes-container">
+                <!-- Notes will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

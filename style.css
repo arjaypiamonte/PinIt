@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #f3f3f3;
+    --ink: #2f2f2f;
+    --muted: #777;
+    --accent: #2e3437;
+    --note-blue: #9fe6f6;
+    --note-green: #a9d79a;
+    --note-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', 'Trebuchet MS', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 22px 16px 48px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    display: none;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Form to add notes */
+.note-form {
+    background: var(--note-blue);
+    padding: 18px;
+    border-radius: 0;
+    width: min(420px, 92vw);
+    margin: 0 auto 26px;
+    box-shadow: var(--note-shadow);
+}
+
+.note-form input,
+.note-form textarea {
+    width: 100%;
+    padding: 10px 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 0;
+    font-size: 1rem;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--ink);
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+#addBtn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 14px rgba(46, 52, 55, 0.2);
+}
+
+#addBtn:hover {
+    background: #22282b;
+    transform: translateY(-1px);
+}
+
+/* Dashboard */
+.dashboard h2 {
+    color: #666;
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: none;
+    text-align: center;
+}
+
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+    justify-items: center;
+}
+
+/* Individual sticky note */
+.note {
+    background: var(--note-blue);
+    padding: 14px;
+    border-radius: 0;
+    width: 210px;
+    min-height: 210px;
+    box-shadow: var(--note-shadow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    break-inside: avoid;
+}
+
+.note:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 26px rgba(0, 0, 0, 0.22);
+}
+
+.note.completed {
+    opacity: 0.6;
+    filter: grayscale(0.2);
+}
+
+.note.completed .note-title {
+    text-decoration: line-through;
+}
+
+.note-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+    word-wrap: break-word;
+}
+
+.note-desc {
+    font-size: 0.95rem;
+    color: #4b4b4b;
+    margin-bottom: 14px;
+    word-wrap: break-word;
+}
+
+.note-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.note-actions button {
+    background: rgba(255, 255, 255, 0.45);
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.complete-btn {
+    color: var(--accent);
+}
+
+.complete-btn:hover {
+    background: var(--accent-soft);
+}
+
+.edit-btn {
+    color: var(--accent);
+}
+
+.edit-btn:hover {
+    background: var(--accent-soft);
+}
+
+.delete-btn {
+    color: var(--accent);
+}
+
+.note-actions button:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.delete-btn:hover {
+    background: var(--accent-soft);
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 18px;
+    font-size: 1rem;
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px dashed #ddd;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    width: min(420px, 92vw);
+    margin: 0 auto;
+}
+
+/* Alternate note colors like the reference image */
+.note:nth-child(2n) {
+    background: var(--note-green);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        max-width: 92vw;
+    }
+
+    .notes-container {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+    }
+
+    .note {
+        width: 180px;
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 12px 40px;
+    }
+
+    .note-form {
+        width: min(92vw, 360px);
+        padding: 16px;
+    }
+
+    .notes-container {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .note {
+        width: 150px;
+        min-height: 150px;
+        padding: 12px;
+    }
+
+    .note-title {
+        font-size: 0.95rem;
+    }
+
+    .note-desc {
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .notes-container {
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+    }
+
+    .note {
+        width: 100%;
+        min-height: 140px;
+    }
+}
